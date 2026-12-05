@@ -22,7 +22,7 @@ let g:colors_name = 'naz'
 " highlight Normal / Terminal
 let s:bg_colors = ['#101622', '#000d1a', '#00080f', '#171d2a']
 let s:fg_colors = ['#c3ccdc', '#cfcfcf', '#cccbbb', '#cccccc']
-let s:index     = 3
+let s:index     = len(s:bg_colors) - 1
 
 func! s:CycleBackground(prev)
   if a:prev
@@ -36,12 +36,9 @@ func! s:CycleBackground(prev)
   execute 'hi Terminal guibg=' . l:next_bg_color . ' guifg=' . l:next_fg_color
 endfunc
 
+call s:CycleBackground(0)
 command! CycleBGNext call s:CycleBackground(0)
 command! CycleBGPrev call s:CycleBackground(1)
-nnoremap <leader>bgn :CycleBGNext<CR>
-nnoremap <leader>bgN :CycleBGPrev<CR>
-
-call s:CycleBackground(0)
 
 hi Cursor  gui=NONE guifg=Red     guibg=#00ff00
 hi iCursor gui=NONE guifg=Black   guibg=#ff0000
@@ -91,6 +88,8 @@ hi debugBreakpoint  guibg=#bb0000 guifg=#dddddd gui=bold cterm=bold
 "
 hi Comment      guifg=#7c8f8f
 hi Constant     guifg=#90ee90            " Numbers
+hi cBraces      guifg=#629eff            " Curly braces
+hi cDelimiter   guifg=#0094ea            " (, ), ;
 hi String       guifg=#37b166            " String literals
 hi Character    guifg=#ae81ff            " Char literals
 hi Identifier   guifg=#7fdbca            " Variables

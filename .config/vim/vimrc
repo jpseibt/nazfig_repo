@@ -10,7 +10,6 @@ if !has('nvim') && has('gui') | set guioptions+=M | endif
 syntax enable
 set nocompatible
 set termguicolors
-colorscheme naz
 
 set hidden            " :q will act like :hide
 set confirm           " Ask to save changes or not if closing last window
@@ -194,6 +193,12 @@ nnoremap <leader>cop :copen<CR>
 nnoremap <leader>ccl :cclose<CR>
 nnoremap <leader>src :source $MYVIMRC <bar> redraw! <bar> redrawtabline <bar> redrawstatus <CR> :echo "==> sourced vimrc <=="<CR>
 nnoremap <leader>erc :tab drop $MYVIMRC<CR>
+
+if !exists('g:colors_name')
+  colorscheme naz
+  nnoremap <leader>bgn :CycleBGNext<CR>
+  nnoremap <leader>bgN :CycleBGPrev<CR>
+endif
 
 " Make arrow keys behave like Vim in Neovim's wildmenu
 if has('nvim')
